@@ -11001,3 +11001,39 @@ html[data-theme="dark"] .rc-ghost-bubble {
 }
 html[data-theme="light"] .rc-interference-bubble { color: #292723 !important; }
 html[data-theme="dark"] .rc-interference-bubble { color: #f3f3f3 !important; }
+
+
+/* ===== 念想：梦角私人收藏 ===== */
+#nianxiang-app{position:fixed;inset:0;z-index:10020;background:var(--primary-bg,#f7f4ef);color:var(--text-primary,#302b28);overflow:auto;font-family:inherit}
+#nianxiang-app *{box-sizing:border-box}
+#nianxiang-app .nx-shell{min-height:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;padding:calc(22px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom))}
+#nianxiang-app .nx-head{display:flex;align-items:center;gap:15px;padding:10px 0 24px}
+#nianxiang-app .nx-back{width:42px;height:42px;flex:0 0 42px;border:1px solid var(--border-color,rgba(120,105,90,.18));border-radius:50%;background:var(--card-bg,rgba(255,255,255,.62));color:var(--text-primary);font-size:15px}
+#nianxiang-app .nx-head>div{min-width:0;flex:1}
+#nianxiang-app .nx-head>div>small{font-size:9px;letter-spacing:.18em;color:var(--text-secondary);opacity:.75}
+#nianxiang-app .nx-head h1{font-size:29px;line-height:1.2;margin:4px 0 3px;font-weight:650;letter-spacing:.08em}
+#nianxiang-app .nx-head p{margin:0;color:var(--text-secondary);font-size:12px}
+#nianxiang-app .nx-total{width:58px;height:58px;border-radius:18px;background:var(--card-bg,rgba(255,255,255,.65));display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--border-color,rgba(120,105,90,.14))}
+#nianxiang-app .nx-total b{font-size:20px;line-height:1.1;font-weight:650}
+#nianxiang-app .nx-total small{font-size:9px;color:var(--text-secondary);margin-top:3px}
+#nianxiang-app .nx-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:5px;background:var(--card-bg,rgba(255,255,255,.46));border:1px solid var(--border-color,rgba(120,105,90,.12));border-radius:16px}
+#nianxiang-app .nx-tab{min-width:0;border:0;border-radius:12px;background:transparent;color:var(--text-secondary);padding:12px 5px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;cursor:pointer}
+#nianxiang-app .nx-tab i{font-size:13px}
+#nianxiang-app .nx-tab em{font-style:normal;font-size:10px;opacity:.65}
+#nianxiang-app .nx-tab.active{background:var(--primary-bg,#fff);color:var(--accent-color);box-shadow:0 2px 9px rgba(50,40,30,.07);font-weight:650}
+#nianxiang-app .nx-content{flex:1;min-height:260px;padding:18px 0}
+#nianxiang-app .nx-list{display:flex;flex-direction:column;gap:10px}
+#nianxiang-app .nx-item{display:flex;align-items:center;gap:13px;padding:12px;border-radius:16px;background:var(--card-bg,rgba(255,255,255,.7));border:1px solid var(--border-color,rgba(120,105,90,.12));min-width:0}
+#nianxiang-app .nx-thumb{width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:12px;background:rgba(130,115,95,.08)}
+#nianxiang-app .nx-placeholder{display:flex;align-items:center;justify-content:center;color:var(--accent-color);font-size:19px}
+#nianxiang-app .nx-item-main{min-width:0;flex:1}
+#nianxiang-app .nx-item-main b{display:block;font-size:13px;font-weight:650;overflow-wrap:anywhere}
+#nianxiang-app .nx-item-main p{margin:5px 0;color:var(--text-secondary);font-size:12px;line-height:1.5;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#nianxiang-app .nx-item-main small{font-size:10px;color:var(--text-secondary);opacity:.72}
+#nianxiang-app .nx-empty{min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--text-secondary);padding:24px}
+#nianxiang-app .nx-empty>i{font-size:34px;color:var(--accent-color);opacity:.7;margin-bottom:17px}
+#nianxiang-app .nx-empty b{font-size:14px;color:var(--text-primary);font-weight:600}
+#nianxiang-app .nx-empty p{max-width:250px;font-size:12px;line-height:1.7;margin:8px 0 0}
+#nianxiang-app .nx-foot{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--border-color,rgba(120,105,90,.14));padding-top:14px;color:var(--text-secondary);font-size:10px}
+#nianxiang-app .nx-foot i{color:var(--accent-color);margin-right:5px}
+@media(max-width:380px){#nianxiang-app .nx-shell{padding-left:14px;padding-right:14px}#nianxiang-app .nx-tab{gap:4px;font-size:11px}#nianxiang-app .nx-foot{font-size:9px}}

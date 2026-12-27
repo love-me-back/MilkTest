@@ -7,7 +7,7 @@
         { id: 'weeks', label: '每周听歌日记', desc: '每周摘要、日期与听歌活动' },
         { id: 'timeline', label: '陪伴时间线', desc: '梦角加入／离开的分段及歌曲纪录' },
         { id: 'moods', label: '梦角心情纪录', desc: '当下由梦角明确选择的心情' },
-        { id: 'preferences', label: '音乐偏好与留言', desc: '喜爱歌曲统计、随机留言与分享' },
+        { id: 'preferences', label: '留言与历史音乐资料', desc: '留言及旧版音乐资料；偏好音乐现由念想管理' },
         { id: 'quiz', label: '既有测验纪录（封存）', desc: '保留旧资料；小测验功能已暂时移出本页' }
     ];
     const DEFAULT = { version: 1, events: [], moodEvents: [], comments: [], preferences: [], quiz: [], achievements: [], recentLines: [], mutters: [] };
@@ -103,9 +103,11 @@
     }
     window._musicDiaryPartnerFavorite = function(songTitle) {
         const song = String(songTitle || '').trim();
-        if (!song || data.preferences.some(p => p.song === song)) return false;
-        data.preferences.push({ song, at: Date.now(), source: 'partner' });
+        const ownerSessionId = (typeof SESSION_ID !== 'undefined' && SESSION_ID) ? SESSION_ID : 'default';
+        if (!song || data.preferences.some(p => p.song === song && (!p.sessionId || p.sessionId === ownerSessionId))) return false;
+        data.preferences.push({ song, at: Date.now(), source: 'partner', sessionId: ownerSessionId });
         save();
+        try { window.nianxiangRefresh && window.nianxiangRefresh(); } catch (_) {}
         if (document.getElementById('music-diary-modal')?.classList.contains('active')) render();
         return true;
     };
@@ -174,7 +176,6 @@
         <div class="md-tools" style="margin-top:9px"><button class="md-action" id="md-presence">${isCompanionActive()?'梦角暂时离开陪听':'梦角重新加入陪听'}</button></div>
         <div class="md-section">每日陪听时长</div><div class="md-card"><div style="display:flex;gap:7px;align-items:end">${dailyBars}</div><small style="margin-top:7px;color:var(--text-secondary)">按实际梦角陪听片段计算；暂停或离开期间不计入。</small></div>
         <div class="md-section">本周最常一起听的 TOP 5</div><div class="md-card">${top}</div>
-        <div class="md-section">梦角偏爱歌单</div><div class="md-card">${data.preferences.length?data.preferences.slice(-8).reverse().map(p=>`<div class="md-rank"><span>♥ ${esc(p.song)}</span><small>${new Date(p.at).toLocaleDateString()}</small></div>`).join(''):'<div class="md-empty">梦角尚未自主收藏歌曲；可在聊天设置中开放偏爱歌单权限。</div>'}</div>
         <div class="md-tools" style="margin-top:9px"><button class="md-action" id="md-add-mood">＋ 记录梦角此刻心情</button></div>
         <div class="md-section">本周听歌时间线</div>${timeline}
         <div class="md-section">梦角本周碎念</div>${comments}
