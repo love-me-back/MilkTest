@@ -28,12 +28,12 @@
   function msgCandidates() {
     let list = [];
     try { if (typeof messages !== 'undefined' && Array.isArray(messages)) list = messages; } catch (_) {}
-    return list.filter(m => m && m.sender !== 'system' && !m.deleted && !m.ghostMessage)
+    return list.filter(m => m && m.sender === 'user' && !m.deleted && !m.ghostMessage)
       .map(m => {
         const at = m.timestamp instanceof Date ? m.timestamp.getTime() : (new Date(m.timestamp || 0).getTime() || 0);
         const body = String(m.text || m.content || (m.image ? '[图片消息]' : '[非文字消息]'));
         const key = 'msg:' + (m.id != null ? String(m.id) : rid([m.sender, at, body, m.image || ''].join('|')));
-        return { key, type: 'messages', title: m.sender === 'user' ? '你留下的话' : ((typeof settings !== 'undefined' && settings.partnerName) || '梦角') + '留下的话',
+        return { key, type: 'messages', title: '',
           preview: body, sender: m.sender || '', at, image: m.image || m.imageUrl || '', source: 'milk' };
       });
   }
@@ -60,6 +60,7 @@
   }
   function syncCandidates() {
     const all = msgCandidates().concat(musicCandidates(), cardCandidates());
+    data.items = data.items.filter(x => x.type !== 'messages' || x.sender === 'user'); // 旧版收进来的非用户消息一并移除
     const known = new Set(data.items.map(x => x.key));
     all.forEach(x => {
       if (!known.has(x.key)) data.items.push(Object.assign({}, x, { active: x.type === 'music', addedAt: Date.now() }));
@@ -111,10 +112,33 @@
     const home = document.getElementById('ditto-home-screen');
     if (home) home.style.display = 'flex';
   }
+  const opened = new Map();
+  const when = x => x.at || x.addedAt || 0;
+  const monday = t => { const d = new Date(t); d.setHours(0,0,0,0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d; };
+  const md = d => (d.getMonth() + 1) + '月' + d.getDate() + '日';
+  function weeksHtml(list) {
+    const weeks = new Map();
+    list.slice().sort((a, b) => when(b) - when(a)).forEach(x => {
+      const w = monday(when(x)).getTime(), day = new Date(when(x)).toDateString();
+      if (!weeks.has(w)) weeks.set(w, new Map());
+      if (!weeks.get(w).has(day)) weeks.get(w).set(day, []);
+      weeks.get(w).get(day).push(x);
+    });
+    return [...weeks].map(([w, days], i) => {
+      const start = new Date(w), end = new Date(w); end.setDate(end.getDate() + 6);
+      const count = [...days.values()].reduce((n, a) => n + a.length, 0);
+      const body = [...days].map(([day, items]) => {
+        const d = new Date(day);
+        return `<h3 class="nx-day"><span>${md(d)} 周${'日一二三四五六'[d.getDay()]}</span></h3><div class="nx-lines">${items.map(x => `<div class="nx-line">${x.image ? `<img src="${esc(x.image)}" alt="">` : ''}<p>${esc(x.preview || '')}</p><time>${new Date(when(x)).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', hour12: false })}</time></div>`).join('')}</div>`;
+      }).join('');
+      const isOpen = opened.has(w) ? opened.get(w) : i === 0;
+      return `<details class="nx-week" data-week="${w}" ${isOpen ? 'open' : ''}><summary><b>${start.getFullYear() !== new Date().getFullYear() ? start.getFullYear() + '年' : ''}${md(start)} – ${md(end)}</b><em>${count}</em><i class="fas fa-chevron-down"></i></summary>${body}</details>`;
+    }).join('');
+  }
   function render() {
     if (!root) return;
     const tabs = [
-      ['messages', '消息', 'message-circle-heart'],
+      ['messages', '消息', 'comment-dots'],
       ['music', '音乐', 'music'],
       ['album', '图鉴相册', 'images']
     ];
@@ -128,9 +152,10 @@
     root.innerHTML = `<div class="nx-shell">
       <header class="nx-head"><button class="nx-back" aria-label="返回"><i class="fas fa-arrow-left"></i></button><div><small>DITTO · PRIVATE COLLECTION</small><h1>念想</h1><p>梦角留在这里的东西</p></div><span class="nx-total"><b>${total}</b><small>件收藏</small></span></header>
       <nav class="nx-tabs">${tabHtml}</nav>
-      <main class="nx-content">${visible.length ? `<div class="nx-list">${cards}</div>` : `<div class="nx-empty"><i class="fas fa-${activeTab==='messages'?'message-heart':activeTab==='music'?'music':'images'}"></i><b>${activeTab==='messages'?'还没有留下消息':activeTab==='music'?'还没有收藏音乐':'相册暂时空着'}</b><p>${activeTab==='album'?'从地球online获得的照片卡片，将由梦角自行决定是否收藏。':'梦角的收藏会在日常相处中慢慢留下。'}</p></div>`}</main>
+      <main class="nx-content">${visible.length ? (activeTab === 'messages' ? weeksHtml(visible) : `<div class="nx-list">${cards}</div>`) : `<div class="nx-empty"><i class="fas fa-${activeTab==='messages'?'comment-dots':activeTab==='music'?'music':'images'}"></i><b>${activeTab==='messages'?'还没有留下消息':activeTab==='music'?'还没有收藏音乐':'相册暂时空着'}</b><p>${activeTab==='album'?'从地球online获得的照片卡片，将由梦角自行决定是否收藏。':'梦角的收藏会在日常相处中慢慢留下。'}</p></div>`}</main>
       <footer class="nx-foot"><span><i class="fas fa-sparkles"></i> 梦角自主整理</span><span>每24小时 · 随机整理10%–33%</span></footer>
     </div>`;
+    root.querySelectorAll('.nx-week').forEach(d => d.addEventListener('toggle', () => opened.set(Number(d.dataset.week), d.open)));
     root.querySelector('.nx-back')?.addEventListener('click', close);
     root.querySelectorAll('.nx-tab').forEach(b => b.addEventListener('click', () => { activeTab = b.dataset.tab; render(); }));
   }

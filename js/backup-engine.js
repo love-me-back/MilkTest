@@ -497,8 +497,8 @@
         var needRemap = backupSid && curSid && backupSid !== curSid;
         // Twitto 资料里记着角色编号：随会话一起换号；写入后暂停 Twitto，避免旧内存盖掉导入内容
         lfKeys.forEach(function (k) {
-            if (k.indexOf('dittoTwitter') === -1) return;
-            window._dittoTwFrozen = true;
+            if (k.indexOf('dittoTwitter') === -1 && k.indexOf('dittoFund') === -1) return;
+            if (k.indexOf('dittoTwitter') !== -1) window._dittoTwFrozen = true;
             if (needRemap) { var v = lfRaw[k]; var t = typeof v === 'string' ? v : JSON.stringify(v); t = t.split(backupSid).join(curSid); lfRaw[k] = typeof v === 'string' ? t : JSON.parse(t); }
         });
 

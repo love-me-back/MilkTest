@@ -1,7 +1,7 @@
 /* DITTO 主屏幕：拖曳排列、资料夹、Milk、通讯录 */
 (function(){
 const home=document.getElementById('ditto-home-screen'),grid=home&&home.querySelector('.ditto-grid');if(!grid)return;
-const APPS={chat:['Milk','comments'],cards:['自定义回复','comment-dots'],personas:['通讯录','users'],appearance:['外观设置','palette'],backup:['数据管理','database'],twitter:['Twitto','feather'],install:['桌面App','mobile-screen'],nianxiang:['念想','heart']};
+const APPS={fund:['约会基金','piggy-bank'],chat:['Milk','comments'],cards:['自定义回复','comment-dots'],personas:['通讯录','users'],appearance:['外观设置','palette'],backup:['数据管理','database'],twitter:['Twitto','feather'],install:['桌面App','mobile-screen'],nianxiang:['念想','heart']};
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const btn=(cls,text,fn)=>{const b=el('button',cls,text);b.type='button';if(fn)b.onclick=fn;return b};
 const icon=id=>{const s=el('span','ditto-icon');s.append(el('i','fas fa-'+APPS[id][1]));return s};
@@ -18,6 +18,7 @@ if(!JSON.stringify(pages).includes('"install"')){
 if(!JSON.stringify(pages).includes('"nianxiang"')){
   const p=pages.find(x=>x.includes('install'));if(p)p.splice(p.indexOf('install')+1,0,'nianxiang');else pages[pages.length-1].push('nianxiang');
 }
+if(!JSON.stringify(pages).includes('"fund"'))pages[pages.length-1].push('fund');
 let cur=0,layout=pages[0],drag=null,moved=false;
 const dots=el('div','ditto-dots');grid.after(dots);
 function go(n){
@@ -118,6 +119,7 @@ function folder(item){
     row.append(go,btn('ditto-btn','移出',()=>{item.apps=item.apps.filter(a=>a!==id);layout.splice(layout.indexOf(item)+1,0,id);body.parentNode.remove();save()}));body.append(row)});
 }
 function open(id){
+  if(id==='fund')return window.dittoFund();
   if(id==='nianxiang'){home.style.display='none';return window.dittoNianxiang&&window.dittoNianxiang()}
   if(id==='chat')return milk();
   if(id==='personas')return contacts();
@@ -217,7 +219,7 @@ function profile(c){
     if(c.av)await put(c.s.id,'partnerAvatar',c.av);
     if(!c.group.length){c.s.name=patch.partnerName;await localforage.setItem(APP_PREFIX+'sessionList',sessionList)}
     if(c.current){DOMElements.partner.name.textContent=patch.partnerName;if(c.av)updateAvatar(DOMElements.partner.avatar,c.av)}
-    contacts()}));section(body,'危险操作','triangle-exclamation').append(tile('user-minus','#c8545c','删除角色','连同全部聊天记录，无法复原',async()=>{
+    contacts()}));section(body,'危险操作','triangle-exclamation').append(tile('user-minus','#c8545c','删除角色','聊天记录删除；基金账本封存保留',async()=>{
     if(sessionList.length<2)return alert('至少要保留一个角色。');
     if(!confirm(`删除「${c.name}」和全部聊天记录？无法复原。`))return;
     sessionList.splice(sessionList.indexOf(c.s),1);await localforage.setItem(APP_PREFIX+'sessionList',sessionList);

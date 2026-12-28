@@ -467,6 +467,12 @@ async function importAllData(file) {
                 localStorageNeedles: ['musicDiaryData_v1']
             },
             {
+                id: 'fund',
+                label: '跨次元情侣约会基金',
+                indexedDBNeedles: ['dittoFund'],
+                localStorageNeedles: []
+            },
+            {
                 id: 'twitto',
                 label: 'Twitto',
                 indexedDBNeedles: ['dittoTwitter'],

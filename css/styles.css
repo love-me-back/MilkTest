@@ -11037,3 +11037,28 @@ html[data-theme="dark"] .rc-interference-bubble { color: #f3f3f3 !important; }
 #nianxiang-app .nx-foot{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--border-color,rgba(120,105,90,.14));padding-top:14px;color:var(--text-secondary);font-size:10px}
 #nianxiang-app .nx-foot i{color:var(--accent-color);margin-right:5px}
 @media(max-width:380px){#nianxiang-app .nx-shell{padding-left:14px;padding-right:14px}#nianxiang-app .nx-tab{gap:4px;font-size:11px}#nianxiang-app .nx-foot{font-size:9px}}
+
+/* 念想配色：全部取自当前膚色的变量，晝夜与换膚自动跟随 */
+#nianxiang-app{background:linear-gradient(180deg,color-mix(in srgb,var(--message-received-bg) 55%,var(--primary-bg)) 0,var(--primary-bg) 320px)}
+#nianxiang-app .nx-total{background:var(--message-sent-bg);color:var(--message-sent-text);border-color:transparent}#nianxiang-app .nx-total small{color:inherit;opacity:.75}
+#nianxiang-app .nx-back{background:var(--secondary-bg);color:var(--accent-color)}
+#nianxiang-app .nx-tabs{background:var(--secondary-bg)}#nianxiang-app .nx-tab.active{background:var(--message-sent-bg);color:var(--message-sent-text)}
+#nianxiang-app .nx-week{margin-bottom:12px;border:1px solid var(--border-color);border-radius:18px;background:var(--secondary-bg);overflow:hidden}
+#nianxiang-app .nx-week>summary{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;list-style:none;background:var(--message-received-bg);color:var(--message-received-text);font-size:13px}
+#nianxiang-app .nx-week>summary::-webkit-details-marker{display:none}#nianxiang-app .nx-week>summary b{flex:1}
+#nianxiang-app .nx-week>summary em{font-style:normal;font-size:11px;padding:1px 9px;border-radius:10px;background:var(--message-sent-bg);color:var(--message-sent-text)}
+#nianxiang-app .nx-week[open]>summary i{transform:rotate(180deg)}
+#nianxiang-app .nx-day{display:flex;align-items:center;gap:10px;margin:14px 16px 6px;font-size:11px;font-weight:700;color:var(--text-primary)}
+#nianxiang-app .nx-day::after{content:"";flex:1;border-top:1px dashed var(--border-color)}#nianxiang-app .nx-day span{padding:2px 10px;border-radius:10px;background:color-mix(in srgb,var(--accent-color) 16%,transparent)}
+#nianxiang-app .nx-lines{padding:0 16px 8px}
+#nianxiang-app .nx-line{display:flex;align-items:flex-start;gap:10px;margin:6px 0;padding:8px 12px;border-left:3px solid var(--accent-color);border-radius:4px 12px 12px 4px;background:color-mix(in srgb,var(--message-received-bg) 28%,var(--primary-bg))}
+#nianxiang-app .nx-line p{flex:1;min-width:0;margin:0;font-size:13px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}#nianxiang-app .nx-line time{font-size:10px;color:var(--text-secondary);line-height:2}
+#nianxiang-app .nx-line img{width:44px;height:44px;border-radius:8px;object-fit:cover}
+
+.fd-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}.fd-tabs button{flex:none;font:inherit;padding:5px 14px;border-radius:20px;border:1px solid var(--border-color);background:none;color:var(--text-primary)}.fd-tabs button.on{background:var(--message-sent-bg);color:var(--message-sent-text)}
+.fd-acc{display:flex;flex-direction:column;gap:4px;padding:14px 16px;margin-bottom:10px;border-radius:18px;border:1px solid var(--border-color);background:var(--secondary-bg)}.fd-acc b{font-size:26px}.fd-acc small,.fd-acc span{font-size:12px;opacity:.8}
+.fd-acc.joint{background:var(--message-sent-bg);color:var(--message-sent-text)}.fd-acc.dream{background:var(--message-received-bg);color:var(--message-received-text)}
+.fd-form{display:flex;flex-direction:column;gap:8px;padding:12px 14px}.fd-form input,.fd-form select{font:inherit;font-size:16px;padding:9px 12px;border-radius:10px;border:1px solid var(--border-color);background:var(--primary-bg);color:var(--text-primary)}.fd-msg{color:var(--text-secondary)}
+.fd-tx{display:flex;align-items:center;gap:10px;padding:10px 14px}.fd-tx.dream{border-left:3px solid var(--accent-color)}.fd-tx b{font-size:13px}.ditto-page .fd-tx em{background:none;color:var(--text-primary);font-style:normal;font-weight:700;font-size:13px;white-space:nowrap}
+
+#ditto-home-screen .fd .fd-acc small,#ditto-home-screen .fd .fd-acc span{color:inherit;opacity:.85}
