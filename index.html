@@ -163,16 +163,7 @@ html[data-theme] .rc-ghost-bubble.rc-ghost-bubble{border:1px dashed currentColor
 .rc-interference-bubble .rc-interference-body,.rc-interference-bubble .rc-interference-body *,.rc-ghost-bubble .rc-card-frame,.rc-ghost-bubble .rc-card-frame *{color:inherit!important}
 .rc-ghost-bubble .rc-card-frame{background:transparent!important;border-color:currentColor!important}
 .rc-interference-label,.rc-ghost-label{color:var(--text-primary)!important;opacity:.8}
-#ditto-intro{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#141b1c;color:#e8e8ea;font-family:'Noto Serif SC',serif;cursor:pointer;animation:ditto-intro-out .6s ease-in 2.4s forwards}
-#ditto-intro b{font-size:44px;font-weight:400;letter-spacing:.3em;margin-right:-.3em;animation:ditto-in 1.4s ease-out backwards}
-#ditto-intro i{font-size:15px;letter-spacing:.14em;color:#ab988c;animation:ditto-in 1.4s .6s ease-out backwards}
-#ditto-intro .frame{position:absolute;inset:max(22px,env(safe-area-inset-top,0px)) 22px 22px;pointer-events:none;--c:linear-gradient(#d9d9dbaa,#d9d9dbaa);background:var(--c) left top/36px 2px no-repeat,var(--c) left top/2px 36px no-repeat,var(--c) left bottom/36px 2px no-repeat,var(--c) left bottom/2px 36px no-repeat,var(--c) right top/36px 2px no-repeat,var(--c) right top/2px 36px no-repeat,var(--c) right bottom/36px 2px no-repeat,var(--c) right bottom/2px 36px no-repeat}
-#ditto-intro small{position:absolute;font:14px monospace;letter-spacing:.1em}
-#ditto-intro .rec{top:44px;left:44px}#ditto-intro .rec::before{content:"● ";color:#c4767d;animation:ditto-blink 1s steps(2) infinite}
-#ditto-intro .date{bottom:44px;right:44px;color:#d8b48a}
-#ditto-intro::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,#ffffff0a 3px 4px)}
-@keyframes ditto-blink{50%{opacity:0}}
-@keyframes ditto-intro-out{to{opacity:0;visibility:hidden;filter:blur(8px)}}
+}
 .ditto-page.on-profile .ditto-page-head{display:none}.on-profile .ditto-page-body{padding-top:0;padding-bottom:90px}
 .on-profile .tw-banner{height:130px;margin:0 -14px;border-radius:0;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 0}
 .tw-round{width:34px;height:34px;flex:none;border-radius:50%;border:0;background:#000a;color:#fff;cursor:pointer}
@@ -275,23 +266,10 @@ html[data-theme] .rc-ghost-bubble.rc-ghost-bubble{border:1px dashed currentColor
 
 
 <style id="love-brand-restoration">
-#ditto-intro{font-family:'Noto Serif SC',serif;letter-spacing:.04em}
-#ditto-intro b{font-family:'Noto Serif SC',serif;font-style:normal;font-weight:500;letter-spacing:.22em;margin-right:-.22em;text-shadow:0 0 18px #e8aebc55}
-#ditto-intro b::before{content:"♡";font-size:.62em;vertical-align:.12em;margin-right:.34em;color:#d9a5b5}
-#ditto-intro i{font-family:'Noto Serif SC',serif;font-style:italic;letter-spacing:.18em}
 .ditto-foot{font-family:'Noto Serif SC',serif;letter-spacing:.2em}
 </style>
-    <meta name="application-name" content="ʚ𝑳𝑶𝑽𝑬ɞ">
-    <meta name="mobile-web-app-title" content="ʚ𝑳𝑶𝑽𝑬ɞ">
 </head>
 <body>
-<div id="ditto-intro" role="presentation"><span class="frame"></span><small class="rec">REC</small><b>LOVE</b><i>in my dreams</i><small class="date"></small></div>
-<script>
-(function(){var n=document.getElementById('ditto-intro');
-if(sessionStorage.getItem('ditto-open')){n.remove();return}
-var d=new Date();n.querySelector('.date').textContent=['JAN.','FEB.','MAR.','APR.','MAY','JUN.','JUL.','AUG.','SEP.','OCT.','NOV.','DEC.'][d.getMonth()]+' '+d.getDate()+' '+d.getFullYear();
-n.onclick=function(){n.remove()};setTimeout(function(){n.remove()},3100)})();
-</script>
 <div id="splash-declaration">
     <div class="splash-bg-stars" id="splash-stars"></div>
     <div class="splash-glow-1"></div>
@@ -413,6 +391,39 @@ n.onclick=function(){n.remove()};setTimeout(function(){n.remove()},3100)})();
         </div>
     </div>
 </div>
+
+    <div class="welcome-animation" id="welcome-animation">
+        <div class="welcome-bg-gradient"></div>
+        <div class="stars-container" id="stars-container"></div>
+        <div class="welcome-particles" id="welcome-particles"></div>
+        <div id="welcome-meteors" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
+        <div class="welcome-content-wrapper">
+            <div class="logo-tech-container">
+                <div class="logo-circle-outer"></div>
+                <div class="logo-circle-inner"></div>
+                <div class="logo-icon-main">
+                    <i class="fas fa-satellite-dish"></i>
+                </div>
+                <div class="orbit-dot"></div>
+                <div class="orbit-dot-2"></div>
+                <div class="orbit-dot-3"></div>
+            </div>
+
+            <div class="text-tech-container">
+                <div class="welcome-title-glitch" id="welcome-title-glitch" data-text="传讯">
+                    加载失败
+                </div>
+                <div class="welcome-subtitle-scramble" id="welcome-subtitle-scramble">
+                    请重试／更换平台/更换网络
+                </div>
+            </div>
+
+            <div class="loader-tech">
+                <div class="loader-tech-bar" id="loader-tech-bar"></div>
+            </div>
+            <div id="loader-status-text" style="font-size:10px;opacity:0.5;letter-spacing:1px;color:var(--welcome-text-sub);margin-top:4px;font-family:monospace;"></div>
+        </div>
+    </div>
     <button id="immersive-exit-btn" onclick="toggleImmersiveMode(false)" title="退出沉浸模式">
 <i class="fas fa-expand"></i>
 </button>

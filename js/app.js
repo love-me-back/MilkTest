@@ -1,7 +1,24 @@
 document.addEventListener('DOMContentLoaded', async () => {
+    const loaderBar = document.getElementById('loader-tech-bar');
+    const welcomeSubtitle = document.querySelector('.welcome-subtitle-scramble');
+    const welcomeScreen = document.getElementById('welcome-animation');
     const disclaimerModal = document.getElementById('disclaimer-modal');
     const acceptDisclaimerBtn = document.getElementById('accept-disclaimer');
-const safeAwait = async (promise, fallback = null) => {
+
+    const updateLoader = (text, width) => {
+        if (welcomeSubtitle) welcomeSubtitle.textContent = text;
+        if (loaderBar) loaderBar.style.width = width;
+    };
+
+    const hideWelcomeScreen = () => {
+        if (!welcomeScreen) return;
+        welcomeScreen.classList.add('hidden');
+        setTimeout(() => {
+            welcomeScreen.style.display = 'none';
+        }, 800);
+    };
+
+    const safeAwait = async (promise, fallback = null) => {
         try {
             return await promise;
         } catch (error) {
@@ -29,11 +46,15 @@ const safeAwait = async (promise, fallback = null) => {
             console.warn('[boot] 紧急备份检查失败:', e);
         }
 
+        updateLoader('正在建立安全连接...', '10%');
         await safeAwait(initializeSession());
 
+        updateLoader('正在读取记忆存档...', '40%');
         await safeAwait(loadData());
         try { window.dispatchEvent(new CustomEvent('rcSessionReady', { detail: { sessionId: SESSION_ID } })); } catch (e) {}
 
+        updateLoader('正在渲染我们的世界...', '70%');
+        
         await Promise.allSettled([
             safeAwait(initializeRandomUI?.()),
             safeAwait(initMusicPlayer?.())
@@ -57,6 +78,9 @@ const safeAwait = async (promise, fallback = null) => {
                 }
             }
         }
+
+        updateLoader('连接成功，欢迎回来。', '100%');
+        setTimeout(hideWelcomeScreen, 3500);
 
         document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'hidden') {
@@ -149,7 +173,8 @@ const safeAwait = async (promise, fallback = null) => {
         } catch (recoverErr) {
             console.warn('[boot] 初始化失败后的恢复也失败:', recoverErr);
         }
-
+        updateLoader('加载遇到问题，已强制进入...', '100%');
+        setTimeout(hideWelcomeScreen, 3500);
     }
 });
 const stickerInput = document.getElementById('sticker-file-input');
