@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#d9d9db">
 
-    <title>  ฺﾟ𝘿𝙞𝙩𝙩𝙤₊‧</title>
+    <title>ʚ𝑳𝑶𝑽𝑬ɞ</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
     <script>window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.dittoPrompt=e});
     if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){});</script>
     <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
-    <meta name="apple-mobile-web-app-title" content="  ฺﾟ𝘿𝙞𝙩𝙩𝙤₊‧">
+    <meta name="apple-mobile-web-app-title" content="ʚ𝑳𝑶𝑽𝑬ɞ">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -163,16 +163,7 @@ html[data-theme] .rc-ghost-bubble.rc-ghost-bubble{border:1px dashed currentColor
 .rc-interference-bubble .rc-interference-body,.rc-interference-bubble .rc-interference-body *,.rc-ghost-bubble .rc-card-frame,.rc-ghost-bubble .rc-card-frame *{color:inherit!important}
 .rc-ghost-bubble .rc-card-frame{background:transparent!important;border-color:currentColor!important}
 .rc-interference-label,.rc-ghost-label{color:var(--text-primary)!important;opacity:.8}
-#ditto-intro{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#141b1c;color:#e8e8ea;font-family:'Noto Serif SC',serif;cursor:pointer;animation:ditto-intro-out .6s ease-in 2.4s forwards}
-#ditto-intro b{font-size:44px;font-weight:400;letter-spacing:.3em;margin-right:-.3em;animation:ditto-in 1.4s ease-out backwards}
-#ditto-intro i{font-size:15px;letter-spacing:.14em;color:#ab988c;animation:ditto-in 1.4s .6s ease-out backwards}
-#ditto-intro .frame{position:absolute;inset:max(22px,env(safe-area-inset-top,0px)) 22px 22px;pointer-events:none;--c:linear-gradient(#d9d9dbaa,#d9d9dbaa);background:var(--c) left top/36px 2px no-repeat,var(--c) left top/2px 36px no-repeat,var(--c) left bottom/36px 2px no-repeat,var(--c) left bottom/2px 36px no-repeat,var(--c) right top/36px 2px no-repeat,var(--c) right top/2px 36px no-repeat,var(--c) right bottom/36px 2px no-repeat,var(--c) right bottom/2px 36px no-repeat}
-#ditto-intro small{position:absolute;font:14px monospace;letter-spacing:.1em}
-#ditto-intro .rec{top:44px;left:44px}#ditto-intro .rec::before{content:"● ";color:#c4767d;animation:ditto-blink 1s steps(2) infinite}
-#ditto-intro .date{bottom:44px;right:44px;color:#d8b48a}
-#ditto-intro::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,#ffffff0a 3px 4px)}
-@keyframes ditto-blink{50%{opacity:0}}
-@keyframes ditto-intro-out{to{opacity:0;visibility:hidden;filter:blur(8px)}}
+}
 .ditto-page.on-profile .ditto-page-head{display:none}.on-profile .ditto-page-body{padding-top:0;padding-bottom:90px}
 .on-profile .tw-banner{height:130px;margin:0 -14px;border-radius:0;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 0}
 .tw-round{width:34px;height:34px;flex:none;border-radius:50%;border:0;background:#000a;color:#fff;cursor:pointer}
@@ -273,15 +264,13 @@ html[data-theme] .rc-ghost-bubble.rc-ghost-bubble{border:1px dashed currentColor
 .tw-older{margin:4px 0}.tw-older>summary{padding:10px 2px;cursor:pointer;color:var(--text-secondary);font-size:13px}.ditto-page .tw-bind{padding:8px 14px}
 </style>
 
+
+<style id="love-brand-restoration">
+.ditto-foot{font-family:'Noto Serif SC',serif;letter-spacing:.2em}
+</style>
+<meta name="mobile-web-app-title" content="ʚ𝑳𝑶𝑽𝑬ɞ">
 </head>
 <body>
-<div id="ditto-intro" role="presentation"><span class="frame"></span><small class="rec">REC</small><b>DITTO</b><i>in my dreams</i><small class="date"></small></div>
-<script>
-(function(){var n=document.getElementById('ditto-intro');
-if(sessionStorage.getItem('ditto-open')){n.remove();return}
-var d=new Date();n.querySelector('.date').textContent=['JAN.','FEB.','MAR.','APR.','MAY','JUN.','JUL.','AUG.','SEP.','OCT.','NOV.','DEC.'][d.getMonth()]+' '+d.getDate()+' '+d.getFullYear();
-n.onclick=function(){n.remove()};setTimeout(function(){n.remove()},3100)})();
-</script>
 <div id="splash-declaration">
     <div class="splash-bg-stars" id="splash-stars"></div>
     <div class="splash-glow-1"></div>
@@ -456,7 +445,7 @@ n.onclick=function(){n.remove()};setTimeout(function(){n.remove()},3100)})();
                 </div>
             </div>
             <div class="header-actions">
-                <button id="ditto-home-return" class="action-btn" title="DITTO 主屏幕" aria-label="DITTO 主屏幕">⌂</button>
+                <button id="ditto-home-return" class="action-btn" title="LOVE 主屏幕" aria-label="LOVE 主屏幕">⌂</button>
                 <button id="session-manager-btn" class="action-btn" title="会话管理"><i class="fas fa-comments"></i></button>
                 <button id="rc-chat-menu-btn" class="action-btn" title="本聊天室选单" aria-label="本聊天室选单"><i class="fas fa-bars"></i></button>
                 <button id="daily-greeting-btn" class="action-btn" title="今日公告" onclick="reopenDailyGreeting()"><i class="fas fa-newspaper"></i></button>
@@ -2498,7 +2487,7 @@ n.onclick=function(){n.remove()};setTimeout(function(){n.remove()},3100)})();
     <div class="ditto-pill" id="ditto-home-partner">梦角</div>
   </header>
   <div class="ditto-grid"></div>
-  <div class="ditto-foot">DITTO<div style="margin-top:4px;text-transform:none;letter-spacing:.12em;font-style:italic">in my dreams</div></div>
+  <div class="ditto-foot">LOVE<div style="margin-top:4px;text-transform:none;letter-spacing:.12em;font-style:italic">in my dreams</div></div>
 </section>
 
     <!-- == 核心层 == -->
